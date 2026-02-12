@@ -1,0 +1,3 @@
+CREATE CALCULATION SCENARIO "CDIS_CORE"."GRAPH_SCC_P08_PMD" USING '[{"__CalculationNode__": true,"name": "scc_node","isDefaultNode": true,"operation": {"__GraphOpNodeData__": true,"schema": "CDIS_CORE","workspace": "GRAPH_P08_PMD","action": 9,"expression": "\n"},"attributeVec": [{"__Attribute__": true,"name": "ACC_CON_ID","role": 1,"datatype": {"__DataType__": true,"type": 83},"attributeType": 0},{"__Attribute__": true,"name": "COMPONENT","role": 1,"datatype": {"__DataType__": true,"type": 73},"attributeType": 0}]}]';
+CREATE COLUMN VIEW "CDIS_CORE"."GRAPH_SCC_P08_PMD" WITH PARAMETERS (indexType=11,
+'PARENTCALCINDEXSCHEMA'='CDIS_CORE','PARENTCALCINDEX'='GRAPH_SCC_P08_PMD','PARENTCALCNODE'='scc_node')

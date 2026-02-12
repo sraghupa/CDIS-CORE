@@ -1,0 +1,7 @@
+CREATE PROCEDURE MONITOR AS
+BEGIN
+  USING SQLSCRIPT_SYNC AS SYNCLIB;
+
+    CALL SYNCLIB:SLEEP_SECONDS(60);
+  select 'Hello World! '||current_timestamp from dummy;
+END

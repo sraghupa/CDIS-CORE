@@ -1,0 +1,2 @@
+CREATE VIEW "CDIS_CORE"."CDIS2_METRICS_RECENT_JOBS" ( "MODULE", "JOB_ID", "STARTED_AT", "ENDED_AT", "RUNTIME_MINS", "UPDATED_AT" ) AS (SELECT "MODULE" , "JOB_ID" , "STARTED_AT" , "ENDED_AT" , seconds_between(started_at,ended_at)/60 as runtime_mins , current_timestamp as updated_at from dt_process_events
+where SECONDS_BETWEEN(started_at,current_timestamp)<=43200 order by 1,3 desc)

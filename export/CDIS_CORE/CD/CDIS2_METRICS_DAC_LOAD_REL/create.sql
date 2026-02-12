@@ -1,0 +1,2 @@
+CREATE VIEW "CDIS_CORE"."CDIS2_METRICS_DAC_LOAD_REL" ( "Y", "M", "COUNT(LOADED_AT)" ) AS (select  Y,M, count(loaded_at) from (SELECT loaded_at, extract(YEAR from loaded_at) Y, extract(MONTH from loaded_at) M
+from cdis_stage.delta_dac_relation where loaded_at is not null) group by Y,M order  by Y,M) WITH READ ONLY

@@ -1,0 +1,42 @@
+CREATE PROCEDURE CHECK_PERFORMANCE()
+LANGUAGE SQLSCRIPT
+AS
+BEGIN
+
+--This procedure runs a query and logs the start/end and the execution time of that, to keep track of the performance.
+
+DECLARE vRowFlag INTEGER;
+DECLARE vStartTimestamp TIMESTAMP := CURRENT_TIMESTAMP;
+DECLARE vEndTimestamp TIMESTAMP;
+DECLARE vDelta DECIMAL (15, 7);
+
+
+
+-- Drop and recreate a table to insert the result of performance query. 	 
+
+vRowFlag := 0;
+SELECT COUNT(*) INTO vRowFlag FROM "CDIS_CORE"."TT_PROC_CHECK_PERFORMANCE_QUERY";
+
+ IF (:vRowFlag > 0 ) THEN
+ DROP TABLE "CDIS_CORE"."TT_PROC_CHECK_PERFORMANCE_QUERY";
+ END IF;
+
+ CREATE COLUMN TABLE "CDIS_CORE"."TT_PROC_CHECK_PERFORMANCE_QUERY" AS 
+(  (SELECT TABLE_NAME FROM M_TABLES WHERE SCHEMA_NAME = 'CDIS_CORE'
+ 	   AND TABLE_NAME lIKE 'TT_%'
+ 	   AND SUBSTR(TABLE_NAME,4,5) IN ('EPIVX','EULVO','EUDBY','EPGVI','ETVHX','EUCAV','EUUXW','ETKKB','EUKPQ','EPIVV','ETMWF')
+ 	)
+  EXCEPT
+    (SELECT TABLE_NAME FROM M_TABLES WHERE SCHEMA_NAME = 'CDIS_CORE'
+ 	   AND TABLE_NAME lIKE 'TT_%'
+ 	   AND SUBSTR(TABLE_NAME,4,5) IN ('EPIVX','EULVO','EUDBY','EPGVI','ETVHX','EUCAV','EUUXW','ETKKB','EUKPQ','EPIVV','ETMWF')
+ 	   AND LENGTH(LTRIM(SUBSTR(TABLE_NAME,10,4),'+-.0123456789'))= 0
+ 	 )
+ );
+
+vEndTimestamp := current_timestamp ;
+vDelta := DELTA_TIMESTAMP(:vStartTimestamp, :vEndTimestamp);
+
+INSERT INTO "CDIS_CORE"."TT_PROC_CHECK_PERFORMANCE" VALUES (:vStartTimestamp , :vEndTimestamp , :vDelta);
+
+END;

@@ -1,0 +1,7 @@
+CREATE VIEW "CDIS_CORE"."TT_BIG_DATA_VIEW" ( "A", "B", "C", "D", "E", "F", "G" ) AS (select r1.nr, r1.domain, r1.rule, r1.sql_viol, r1.sql_basis, r1.is_active, r1.country
+from dqm_rules r1, dqm_rules r2, dqm_rules r3, dqm_rules r4, dqm_rules r5, dqm_rules r6, dqm_rules r7, dqm_rules r8, dqm_rules r9, dqm_rules r10,
+                     dqm_rules r11, dqm_rules r12, dqm_rules r13, dqm_rules r14, dqm_rules r15, dqm_rules r16, dqm_rules r17, dqm_rules r18, dqm_rules r19, dqm_rules r20,
+                     dqm_rules r21, dqm_rules r22, dqm_rules r23, dqm_rules r24, dqm_rules r25, dqm_rules r26, dqm_rules r27, dqm_rules r28, dqm_rules r29, dqm_rules r30
+where r1.NR = r2.NR and r2.NR = r3.NR and r3.NR = r4.NR and r4.NR = r5.NR and r5.NR = r6.NR and r6.NR = r7.NR and r7.NR = r8.NR and r8.NR = r9.NR and r9.NR = r10.NR
+  and r10.NR = r11.NR and r11.NR = r12.NR and r12.NR = r13.NR and r13.NR = r14.NR and r14.NR = r15.NR and r15.NR = r16.NR and r16.NR = r17.NR and r17.NR = r18.NR and r18.NR = r19.NR and r19.NR = r20.NR
+  and r20.NR = r21.NR and r21.NR = r22.NR and r22.NR = r23.NR and r23.NR = r24.NR and r24.NR = r25.NR and r25.NR = r26.NR and r26.NR = r27.NR and r27.NR = r28.NR and r28.NR = r29.NR and r29.NR = r30.NR) WITH READ ONLY

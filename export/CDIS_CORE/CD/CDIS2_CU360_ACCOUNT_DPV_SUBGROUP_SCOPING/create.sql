@@ -1,0 +1,26 @@
+CREATE PROCEDURE CDIS2_CU360_ACCOUNT_DPV_SUBGROUP_SCOPING()
+LANGUAGE SQLSCRIPT
+AS
+BEGIN 
+
+
+---truncate account scoping tables
+  
+ delete from "CDIS_CORE"."TT_UDM_KEY_MAP_C360_SUBGROUP_ACCOUNT_DPV";
+ 
+  
+--Call procedure for newly flag data
+call CDIS2_SCOPING_C360_SUBGROUP_SCOPE(200000); 
+ 
+-- Get the groups that have only active process flags and are in scope for this run
+INSERT INTO CDIS_CORE.TT_UDM_KEY_MAP_C360_SUBGROUP_ACCOUNT_DPV
+SELECT SUBGROUP_NAME,sub.ACC_CON_ID,SUB_CI,GR_ID,SUB_GR_ID,PERMA_MATCH_ID,ACC_CON_ID_LEADER,MODIFIED_BY,MODIFIED_AT
+FROM 
+CDIS_CORE.UDM_KEY_MAP_C360_SUBGROUP sub
+inner join CDIS_CORE.S_DPV_C360_SUBGROUP_OPL dpv
+on dpv.acc_con_id=sub.acc_con_id;
+ 
+ 
+ 
+
+END;

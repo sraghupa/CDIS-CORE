@@ -1,0 +1,3 @@
+CREATE CALCULATION SCENARIO "CDIS_CORE"."GRAPH_SCC_CONTRACT" USING '[{"__CalculationNode__": true,"name": "scc_node","isDefaultNode": true,"operation": {"__GraphOpNodeData__": true,"schema": "CDIS_CORE","workspace": "GRAPH_CONTRACT","action": 9,"expression": "\n"},"attributeVec": [{"__Attribute__": true,"name": "PERMA_MATCH_ID","role": 1,"datatype": {"__DataType__": true,"type": 83},"attributeType": 0},{"__Attribute__": true,"name": "COMPONENT","role": 1,"datatype": {"__DataType__": true,"type": 73},"attributeType": 0}]}]';
+CREATE COLUMN VIEW "CDIS_CORE"."GRAPH_SCC_CONTRACT" WITH PARAMETERS (indexType=11,
+'PARENTCALCINDEXSCHEMA'='CDIS_CORE','PARENTCALCINDEX'='GRAPH_SCC_CONTRACT','PARENTCALCNODE'='scc_node')

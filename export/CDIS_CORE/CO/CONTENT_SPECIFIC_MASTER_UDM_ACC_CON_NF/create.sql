@@ -1,0 +1,11 @@
+CREATE VIEW "CDIS_CORE"."CONTENT_SPECIFIC_MASTER_UDM_ACC_CON_NF" ( "DONOTCALL", "OPTOUT_EMAIL", "OPTOUT_FAX", "OPTOUT_MOBILE", "OPTOUT_SMS", "ID" ) AS (select
+	 (
+	 case when acc.DONOTCALL='Y'THEN 'donotCall' end) as DONOTCALL,
+	 (case when acc.OPTOUT_EMAIL='Y' THEN 'optOutOfEmail' END) AS OPTOUT_EMAIL,
+	 (case when acc.OPTOUT_FAX='Y' THEN 'optOutOfFax' END) AS OPTOUT_FAX,
+	 (CASE WHEN acc.OPTOUT_MOBILE='Y' THEN 'optOutOfMobile'END) AS OPTOUT_MOBILE,
+	 (case when acc.OPTOUT_SMS ='Y' THEN 'optOutOfSMS'END )AS OPTOUT_SMS,
+	 ID AS ACC_CON_ID
+	 from "CDIS_CORE"."UDM_ACC_CON" acc
+	 inner join "CDIS_CORE"."CONTENT_SPECIFIC_MASTER_UDM_ACC_CON" csmacc
+	 on acc.id=csmacc.acc_con_id) WITH READ ONLY

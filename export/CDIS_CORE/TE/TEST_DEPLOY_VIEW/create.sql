@@ -1,0 +1,2 @@
+CREATE VIEW "CDIS_CORE"."TEST_DEPLOY_VIEW" ( "ID", "PERMA_MATCH_ID", "NAME_1_UDC" ) AS (select test_deploy_1.id,test_deploy_2.perma_match_id,test_deploy_3.name_1_udc from test_deploy_1 inner join test_deploy_3 on test_deploy_1.id=test_deploy_3.id
+inner join test_deploy_2 on test_deploy_2.acc_con_id=test_deploy_1.id) WITH READ ONLY

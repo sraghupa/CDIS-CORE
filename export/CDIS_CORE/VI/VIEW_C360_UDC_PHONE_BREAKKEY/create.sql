@@ -1,0 +1,29 @@
+CREATE VIEW "CDIS_CORE"."VIEW_C360_UDC_PHONE_BREAKKEY" ( "ACC_CON_ID", "CONTACT_DETAILS_ID", "PHONE_BREAK_KEY" ) AS ((SELECT
+	 B.ACC_CON_ID,
+	 UDC.CONTACT_DETAILS_ID,
+	 upper(ifnull(replace(last_name,
+	 ' ',
+	 ''),
+	 'null')||'_'||udc.PHONE_UDC) as BREAK_KEY 
+			FROM "CDIS_CORE"."UDM_ACC_CON" a 
+			inner join "CDIS_CORE"."UDM_CONTACT_DETAILS" b on a.ID = b.ACC_CON_ID 
+			AND B.is_deleted='N' 
+			INNER JOIN "CDIS_CORE"."CONTACT_DETAILS_UDC" udc on b.ID=UDC.CONTACT_DETAILS_ID 
+			where country_code='US' 
+			AND A.SOURCE_SYSTEM LIKE 'C360%' 
+			AND ENTITY_TYPE='CONTACT' 
+			AND PHONE_UDC IS NOT NULL) UNION (SELECT
+	 B.ACC_CON_ID,
+	 UDC.CONTACT_DETAILS_ID,
+	 upper(ifnull(replace(last_name,
+	 ' ',
+	 ''),
+	 'null')||'_'||udc.MOBILE_UDC) as MOBILE_KEY 
+			FROM "CDIS_CORE"."UDM_ACC_CON" a 
+			INNER join "CDIS_CORE"."UDM_CONTACT_DETAILS" b on a.ID = b.ACC_CON_ID 
+			AND B.is_deleted='N' 
+			INNER JOIN "CDIS_CORE"."CONTACT_DETAILS_UDC" udc on b.ID=UDC.CONTACT_DETAILS_ID 
+			where country_code='US' 
+			AND A.SOURCE_SYSTEM LIKE 'C360%' 
+			AND ENTITY_TYPE='CONTACT' 
+			AND MOBILE_UDC IS NOT NULL)) WITH READ ONLY

@@ -1,0 +1,37 @@
+CREATE PROCEDURE "PERMA_CHANGES_IN_KEY_MAP" (IN p_JobStartedAt NVARCHAR(255))
+LANGUAGE SQLSCRIPT
+AS
+BEGIN 
+
+ DECLARE v_query VARCHAR(1000); 
+ 
+ DECLARE CURSOR c_perma_changes FOR
+ SELECT DISTINCT PERMA_MATCH_ID_OLD, PERMA_MATCH_ID_NEW, km.GR_ID as GR_ID_PERMA_MATCH_ID_OLD, km2.GR_ID as GR_ID_PERMA_MATCH_ID_NEW, pc.JOB_ID
+ FROM DT_PERMA_CHANGES pc
+ INNER JOIN TT_UDM_PERMA_MAP_PERMA pm ON pm.PERMA_MATCH_ID=pc.PERMA_MATCH_ID_NEW
+ INNER JOIN TT_UDM_KEY_MAP_PERMA_GMAT km ON km.PERMA_MATCH_ID=pc.PERMA_MATCH_ID_OLD 
+ INNER JOIN TT_UDM_KEY_MAP_PERMA_GMAT km2 ON km2.PERMA_MATCH_ID=pc.PERMA_MATCH_ID_NEW 
+ INNER JOIN DT_PROCESS_EVENTS e on e.JOB_ID=pc.JOB_ID
+ WHERE ENDED_AT is not null and ENDED_AT < to_timestamp(:p_JobStartedAt)
+ ORDER BY pc.JOB_ID asc;
+
+
+ FOR cur_row as c_perma_changes DO
+      
+    v_query := 'UPDATE TT_UDM_KEY_MAP_PERMA_GMAT SET GR_ID=' || cur_row.GR_ID_PERMA_MATCH_ID_NEW || ' WHERE PERMA_MATCH_ID IN (SELECT PERMA_MATCH_ID FROM TT_UDM_KEY_MAP_PERMA_GMAT WHERE GR_ID = ' || cur_row.GR_ID_PERMA_MATCH_ID_OLD || ')
+    and PERMA_MATCH_ID not in (SELECT PERMA_MATCH_ID FROM UDM_ACC_CON a INNER JOIN TT_UDM_PERMA_MAP_PERMA p on a.id=ACC_CON_ID WHERE source_system = ''CDIS'') ';
+    EXEC v_query;
+    --select v_query from dummy;
+    
+    v_query := 'DELETE FROM TT_UDM_KEY_MAP_PERMA_GMAT WHERE PERMA_MATCH_ID = ' || cur_row.PERMA_MATCH_ID_OLD;  
+    EXEC v_query;
+    --select v_query from dummy;
+    
+    v_query := 'INSERT INTO S_GM_GRC values (' || cur_row.GR_ID_PERMA_MATCH_ID_OLD || ') ';  
+    EXEC v_query;
+    v_query := 'INSERT INTO S_GM_GRC values (' || cur_row.GR_ID_PERMA_MATCH_ID_NEW || ') ';  
+    EXEC v_query;
+    --select v_query from dummy;
+    
+  END FOR;
+END;

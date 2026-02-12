@@ -1,0 +1,2 @@
+CREATE VIEW "CDIS_CORE"."CDIS2_METRICS_LARGE_TABLES" ( "TABLE_NAME", "SCHEMA_NAME", "RECORD_COUNT_BILLION", "TABLE_SIZE", "UPDATED_AT" ) AS (select  table_name,schema_name, record_count/1000/1000/1000 as record_count_billion, table_size,current_timestamp as updated_at 
+from M_TABLES where schema_name like 'CDIS%' and record_count/1000/1000/1000>0.3 order by record_count desc) WITH READ ONLY

@@ -1,0 +1,3 @@
+CREATE CALCULATION SCENARIO "CDIS_CORE"."GET_STRONGLY_CONNECTED_COMPONENTS" USING '[{"__CalculationNode__": true,"name": "scc_node","isDefaultNode": true,"operation": {"__GraphOpNodeData__": true,"schema": "CDIS_CORE","workspace": "CDIS_JOBS","action": 9,"expression": "{ }"},"attributeVec": [{"__Attribute__": true,"name": "ID","role": 1,"datatype": {"__DataType__": true,"type": 83},"attributeType": 0},{"__Attribute__": true,"name": "COMPONENT","role": 1,"datatype": {"__DataType__": true,"type": 73},"attributeType": 0}]}]';
+CREATE COLUMN VIEW "CDIS_CORE"."GET_STRONGLY_CONNECTED_COMPONENTS" WITH PARAMETERS (indexType=11,
+'PARENTCALCINDEXSCHEMA'='CDIS_CORE','PARENTCALCINDEX'='GET_STRONGLY_CONNECTED_COMPONENTS','PARENTCALCNODE'='scc_node')

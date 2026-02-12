@@ -1,0 +1,19 @@
+CREATE VIEW "CDIS_CORE"."VIEW_C360_UDC_ADDRESS_BREAKKEY" ( "ACC_CON_ID", "FIRST_NAME", "LAST_NAME", "IS_DELETED", "STREET", "ZIPCODE", "CITY", "MODIFIED_BY", "MODIFIED_AT", "ADDR_BREAK_KEY" ) AS (SELECT
+	 b.ACC_CON_ID,
+	 a.FIRST_NAME,
+	 a.LAST_NAME,
+	 b.IS_DELETED,
+	 c.STREET_GAC,
+	 c.ZIPCODE_GAC,
+	 c.CITY_GAC,
+	 a.MODIFIED_BY,
+	 a.MODIFIED_AT,
+      ifnull(replace(a.LAST_NAME, ' ', ''),'null')||'_'||ifnull(c.STREET_GAC,
+     'null')||'_'||ifnull(c.ZIPCODE_GAC,'null')||'_'||ifnull(c.CITY_GAC,'null') as ADDRESS_KEY 
+FROM "CDIS_CORE"."UDM_ACC_CON" a 
+INNER join "CDIS_CORE"."UDM_ADDRESSES" b on a.ID = b.ACC_CON_ID 
+AND b.is_deleted='N' 
+INNER JOIN "CDIS_CORE"."ADDRESSES_UDC" c on b.ID=c.ADDRESS_ID 
+where a.country_code='US' 
+AND a.SOURCE_SYSTEM LIKE 'C360%' 
+AND ENTITY_TYPE='CONTACT') WITH READ ONLY

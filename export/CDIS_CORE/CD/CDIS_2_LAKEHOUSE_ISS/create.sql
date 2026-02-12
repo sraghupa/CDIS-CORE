@@ -1,0 +1,22 @@
+CREATE PROCEDURE "CDIS_CORE"."CDIS_2_LAKEHOUSE_ISS" (v_delta_batch_size INTEGER, v_mode INTEGER) LANGUAGE SQLSCRIPT AS
+        BEGIN
+        DECLARE CUSTOMCONDITION CONDITION FOR SQL_ERROR_CODE 10001;
+        DECLARE v_num_batches   INTEGER;
+        CALL "CDIS_CORE"."CDIS_2_LAKEHOUSE_SCL"();
+        UPDATE "CDIS_CORE"."CDIS_2_LAKEHOUSE_SHA"
+        SET LOAD_STATUS=NULL
+        WHERE LOAD_STATUS=0;
+        IF :v_mode > 0 THEN
+        SELECT CEIL(COUNT(*) / :v_delta_batch_size) INTO v_num_batches FROM "CDIS_CORE"."CDIS_2_LAKEHOUSE_SHA";
+        UPDATE "CDIS_CORE"."CDIS_2_LAKEHOUSE_CHK"
+        SET NUM_BATCHES_SCAN = 0,
+        MAX_NUM_BATCHES_SCAN = :v_num_batches,
+        STATUS = 2,
+        NUM_ROWS = (SELECT COUNT(*) FROM "CDIS_CORE"."CDIS_2_LAKEHOUSE_SHA");
+        COMMIT;
+        IF :v_num_batches = 0 THEN SIGNAL CUSTOMCONDITION SET message_text = 'reached end of delta'; END IF;
+        ELSE
+        UPDATE "CDIS_CORE"."CDIS_2_LAKEHOUSE_CHK"
+        SET NUM_BATCHES_SCAN = 0, MAX_NUM_BATCHES_SCAN = 0, STATUS = 2;
+        END IF;
+        END;

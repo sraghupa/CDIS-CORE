@@ -1,0 +1,31 @@
+CREATE PROCEDURE CDIS_CORE.LOAD_GRAPH_ADD_NO_MATCHES_GMAT_SPLIT (IN p_job_id NVARCHAR(255))
+LANGUAGE SQLSCRIPT
+AS
+BEGIN 
+
+insert into CDIS_CORE.GRAPH_EDGES_GMAT_SPLIT 
+       select CDIS_CORE.SEQ_GRAPH_EDGES_GMAT_SPLIT.nextval, * 
+       from (select distinct
+       TTGM2.PERMA_MATCH_ID,TTGM1.PERMA_MATCH_ID,'NO-MATCH',100 
+       from  CDIS_CORE.STAT_AUTO_SPLIT SAS
+       INNER JOIN CDIS_CORE.TT_UDM_PERMA_MAP_GMAT TTGM1 ON SAS.DRIVER = TTGM1.ACC_CON_ID
+       INNER JOIN CDIS_CORE.TT_UDM_PERMA_MAP_GMAT TTGM2 ON SAS.PASSENGER = TTGM2.ACC_CON_ID
+       inner join "CDIS_CORE"."GRAPH_SCC_GMAT_SPLIT" GM1 ON TTGM2.PERMA_MATCH_ID=GM1.PERMA_MATCH_ID
+       inner join "CDIS_CORE"."GRAPH_SCC_GMAT_SPLIT" GM2 ON TTGM1.PERMA_MATCH_ID=GM2.PERMA_MATCH_ID
+       where (TTGM1.PERMA_MATCH_ID in (select perma_match_id from graph_vertices_gmat_split) and  TTGM2.PERMA_MATCH_ID in (select perma_match_id from graph_vertices_gmat_split)) and GM1.component=GM2.component
+       and SAS.JOB_ID=p_job_id);
+
+insert into CDIS_CORE.GRAPH_EDGES_GMAT_SPLIT 
+       select CDIS_CORE.SEQ_GRAPH_EDGES_GMAT_SPLIT.nextval, * 
+       from (select distinct
+       TTGM1.PERMA_MATCH_ID,TTGM2.PERMA_MATCH_ID,'NO-MATCH',100 
+       from  CDIS_CORE.STAT_AUTO_SPLIT SAS
+       INNER JOIN CDIS_CORE.TT_UDM_PERMA_MAP_GMAT TTGM1 ON SAS.DRIVER = TTGM1.ACC_CON_ID
+       INNER JOIN CDIS_CORE.TT_UDM_PERMA_MAP_GMAT TTGM2 ON SAS.PASSENGER = TTGM2.ACC_CON_ID
+       inner join "CDIS_CORE"."GRAPH_SCC_GMAT_SPLIT" GM1 ON TTGM2.PERMA_MATCH_ID=GM1.PERMA_MATCH_ID
+       inner join "CDIS_CORE"."GRAPH_SCC_GMAT_SPLIT" GM2 ON TTGM1.PERMA_MATCH_ID=GM2.PERMA_MATCH_ID
+       where (TTGM1.PERMA_MATCH_ID in (select perma_match_id from graph_vertices_gmat_split) and  TTGM2.PERMA_MATCH_ID in (select perma_match_id from graph_vertices_gmat_split)) and GM1.component=GM2.component
+       and SAS.JOB_ID=p_job_id);
+commit;
+
+END;

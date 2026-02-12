@@ -1,0 +1,12 @@
+CREATE FUNCTION DELTA_TIMESTAMP (pFirstTimeStamp TIMESTAMP, pSecondTimestamp TIMESTAMP)
+RETURNS DELTA_TIMESTAMP decimal(25,7)
+
+LANGUAGE SQLSCRIPT
+AS
+BEGIN
+
+DELTA_TIMESTAMP:= DAYS_BETWEEN(:pFirstTimeStamp , :pSecondTimestamp) * 86400.0
++ (TO_DECIMAL(TO_VARCHAR(:pSecondTimestamp , 'sssss.FF7'),15,7)
+- TO_DECIMAL(TO_VARCHAR(:pFirstTimestamp , 'sssss.FF7'),15,7));
+
+END;
